@@ -1,0 +1,15 @@
+USING FSHint
+
+Place FSHint.rtf in the same folder as fshint.exe. FSHint opens the document when it starts.
+
+FINDING TEXT
+
+Ctrl+F opens Find. F3 repeats the search. Hold Shift with F3 to reverse the search direction.
+
+VIEWER SHORTCUTS
+
+Ctrl+A selects all text.
+Ctrl+C copies the selection.
+Ctrl+P prints the document.
+Ctrl+W toggles word wrap.
+Esc closes the viewer.
