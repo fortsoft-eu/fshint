@@ -67,6 +67,7 @@ type
         procedure DoHide; override;
         procedure KeyDown(var Key: Word; Shift: TShiftState); override;
         procedure WndProc(var Message: TMessage); override;
+        procedure WMUpdateUIState(var Message: TMessage); message WM_UPDATEUISTATE;
         function DialogUnits(X, Y: Integer): TSize;
         procedure LayoutControls(NaturalSize: Boolean);
     public
@@ -256,6 +257,13 @@ begin
     begin
         ApplyStyle;
     end;
+end;
+
+// Invalidates the form and its child controls after keyboard cues change.
+procedure THelpForm.WMUpdateUIState(var Message: TMessage);
+begin
+    inherited;
+    RedrawWindow(Handle, nil, 0, RDW_INVALIDATE or RDW_ERASE or RDW_ALLCHILDREN);
 end;
 
 // Applies the current dialog font, icon, and layout.

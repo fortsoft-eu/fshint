@@ -73,6 +73,7 @@ type
         procedure ShowError(Error: Exception);
         procedure ShowHelp(Sender: TObject);
         procedure WMWindowPosChanging(var Message: TWMWindowPosChanging); message WM_WINDOWPOSCHANGING;
+        procedure WMSysCommand(var Message: TMessage); message WM_SYSCOMMAND;
     protected
         procedure DoShow; override;
         procedure Activate; override;
@@ -411,6 +412,17 @@ begin
     begin
         Message.WindowPos^.flags := Message.WindowPos^.flags and not SWP_SHOWWINDOW;
     end;
+end;
+
+// Keeps the active window focused when Alt invokes menu mode without a mnemonic.
+procedure TMainForm.WMSysCommand(var Message: TMessage);
+begin
+    if (Message.WParam and $FFF0 = SC_KEYMENU) and (Message.LParam = 0) then
+    begin
+        Message.Result := 0;
+        Exit;
+    end;
+    inherited;
 end;
 
 // Updates the size grip when the viewer becomes visible.
